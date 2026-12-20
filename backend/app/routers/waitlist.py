@@ -17,7 +17,11 @@ from pydantic import BaseModel, field_validator
 router = APIRouter(prefix="/api/waitlist", tags=["waitlist"])
 
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
-DATA_FILE = Path(__file__).resolve().parents[2] / "data" / "waitlist.csv"
+DATA_FILE = (
+    Path("/tmp/waitlist.csv")
+    if os.getenv("VERCEL")
+    else Path(__file__).resolve().parents[2] / "data" / "waitlist.csv"
+)
 _WRITE_LOCK = threading.Lock()
 
 
@@ -102,12 +106,10 @@ def register_waitlist_email(
         except OSError as exc:
             raise HTTPException(status_code=500, detail="Could not save email.") from exc
 
-    background_tasks.add_task(_send_smtp_notification, payload.email, payload.source, now_iso)
-    return {
-        "status": "registered",
-        "email": payload.email,
-        "message": "Request received. We will reach out with onboarding details.",
-    }
+    if os.getenv("VERCEL"):
+        _send_smtp_notification(payload.email, payload.source, now_iso)
+    else:
+        background_tasks.add_task(_send_smtp_notification, payload.email, payload.source, now_iso)
 
 
 @router.get("")
