@@ -1,0 +1,27 @@
+{
+  "tenant_id": "pilot-03-bengaluru",
+  "name": "Pilot Studio 03 \u00b7 Bridal & Beauty",
+  "city": "Bengaluru",
+  "locality": "Indiranagar (NDA-Redacted)",
+  "city_tier": "Tier-1",
+  "format": "Bridal & Premium Studio",
+  "chairs": 4,
+  "weekly_off": "Monday",
+  "gst_registered": true,
+  "monthly_fixed_cost_inr": 285000,
+  "pilot_start": "2026-10-01",
+  "pilot_end": "2026-11-29",
+  "pilot_status": "converted_paid",
+  "converted_plan": "studio",
+  "pilot_weeks_active": 9,
+  "wao_sessions_per_week": 4.2,
+  "sus_score": 79.0,
+  "onboarding_minutes": 26,
+  "previous_tool": "DINGG",
+  "owner_feedback": [
+    "Muhurat demand forecast helped us lock freelance bridal makeup artists two weeks earlier in November.",
+    "Catchment parity view gave us confidence to hold bridal and balayage rates above Urban Company.",
+    "Need multi-stylist commission split export directly inside the margin tab."
+  ],
+  "nda_redacted": true
+}

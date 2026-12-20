@@ -1,0 +1,27 @@
+{
+  "tenant_id": "pilot-05-lucknow",
+  "name": "Pilot Studio 05 \u00b7 Ladies Parlour",
+  "city": "Lucknow",
+  "locality": "Gomti Nagar (NDA-Redacted)",
+  "city_tier": "Tier-2",
+  "format": "Ladies Neighbourhood Parlour",
+  "chairs": 2,
+  "weekly_off": "Tuesday",
+  "gst_registered": false,
+  "monthly_fixed_cost_inr": 76000,
+  "pilot_start": "2026-10-01",
+  "pilot_end": "2026-11-04",
+  "pilot_status": "churned_week_5",
+  "converted_plan": null,
+  "pilot_weeks_active": 5,
+  "wao_sessions_per_week": 1.1,
+  "sus_score": 54.5,
+  "onboarding_minutes": 52,
+  "previous_tool": "Paper Register",
+  "owner_feedback": [
+    "Digitizing paper bills every evening took too much time without a dedicated receptionist.",
+    "Most clients are walk-ins from the same lane; cannot justify paying more than Rs 600-800/month.",
+    "Pausing after Week 5 until we move to a basic mobile billing register first."
+  ],
+  "nda_redacted": true
+}

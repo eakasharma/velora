@@ -1,0 +1,27 @@
+{
+  "tenant_id": "pilot-02-pune",
+  "name": "Pilot Studio 02 \u00b7 Skin & Unisex",
+  "city": "Pune",
+  "locality": "Baner High Street (NDA-Redacted)",
+  "city_tier": "Tier-1",
+  "format": "Skin & Unisex Studio",
+  "chairs": 4,
+  "weekly_off": "Monday",
+  "gst_registered": true,
+  "monthly_fixed_cost_inr": 238000,
+  "pilot_start": "2026-10-01",
+  "pilot_end": "2026-11-29",
+  "pilot_status": "converted_paid",
+  "converted_plan": "growth",
+  "pilot_weeks_active": 9,
+  "wao_sessions_per_week": 4.8,
+  "sus_score": 81.5,
+  "onboarding_minutes": 22,
+  "previous_tool": "Zylu Starter",
+  "owner_feedback": [
+    "Seeing post-GST chair-hour margins exposed how much Keratin consumables were quietly eating.",
+    "48-hour confirmation templates dropped our first-visit repeat cancellations below 36%.",
+    "CSV upload worked cleanly once we mapped our billing date column format."
+  ],
+  "nda_redacted": true
+}

@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "SuisseIntl";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/SuisseIntl-Light.woff") format("woff");
+}
+
+@font-face {
+  font-family: "SuisseIntl";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/SuisseIntl-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "SuisseIntl";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/SuisseIntl-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "SuisseIntl";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/SuisseIntl-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "SuisseIntl";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/SuisseIntl-Regular.woff") format("woff");
+}
+
+@theme {
+  --font-sans: "SuisseIntl", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "SuisseIntl", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-mono: "SuisseIntl", "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    background-color: #281459;
+    color: #161616;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+}
+
+.num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+
+.velora-purple-bg {
+  position: relative;
+  background-color: #3d217d;
+  background-image:
+    radial-gradient(68% 42% at 44% 46%, rgba(19, 8, 52, 0.88) 0%, rgba(19, 8, 52, 0) 70%),
+    radial-gradient(58% 48% at 78% 72%, rgba(168, 128, 245, 0.65) 0%, rgba(124, 58, 237, 0) 68%),
+    radial-gradient(52% 45% at 14% 20%, rgba(122, 82, 214, 0.72) 0%, rgba(76, 29, 149, 0) 72%),
+    radial-gradient(64% 38% at 88% 18%, rgba(28, 10, 68, 0.82) 0%, rgba(28, 10, 68, 0) 66%),
+    radial-gradient(46% 52% at 46% 88%, rgba(151, 108, 235, 0.58) 0%, rgba(61, 33, 125, 0) 72%),
+    linear-gradient(138deg, #4b2a96 0%, #311768 44%, #5733a8 74%, #2d1463 100%);
+}
+
+@keyframes aura-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-4%, -3%, 0) rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) rotate(-2deg) scale(1.08);
+  }
+}
+
+@keyframes aura-drift-b {
+  0%,
+  100% {
+    transform: translate3d(4%, 3%, 0) rotate(6deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) rotate(-4deg) scale(0.96);
+  }
+}
+
+.velora-wave-a {
+  animation: aura-drift-a 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.velora-wave-b {
+  animation: aura-drift-b 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+
+.card {
+  background: #ffffff;
+  border: 1.5px solid #161616;
+  border-radius: 6px;
+}
+
+.linus-frame {
+  background-color: #3d217d;
+  background-image:
+    radial-gradient(65% 42% at 45% 32%, rgba(19, 8, 52, 0.86) 0%, rgba(19, 8, 52, 0) 70%),
+    radial-gradient(58% 48% at 82% 68%, rgba(162, 120, 240, 0.55) 0%, rgba(124, 58, 237, 0) 68%),
+    radial-gradient(52% 45% at 15% 18%, rgba(114, 74, 206, 0.68) 0%, rgba(76, 29, 149, 0) 72%),
+    linear-gradient(155deg, #43248a 0%, #2a135c 52%, #1d0c42 100%);
+}
+
+.linus-sheet {
+  background: #ffffff;
+  border: 1.5px solid #161616;
+  border-radius: 6px;
+  box-shadow: 0 28px 64px -20px rgba(10, 4, 28, 0.55);
+}
+
+
+.linus-sheet .text-slate-400,
+.linus-sheet .text-slate-500,
+.linus-sheet .text-slate-600,
+.linus-sheet .text-zinc-400,
+.linus-sheet .text-zinc-500,
+.linus-sheet .text-zinc-600,
+.linus-sheet .text-gray-400,
+.linus-sheet .text-gray-500,
+.linus-sheet .text-gray-600,
+.linus-sheet .text-neutral-400,
+.linus-sheet .text-neutral-500,
+.linus-sheet .text-neutral-600 {
+  color: #222222 !important;
+}
+
+.linus-sheet .border-slate-200,
+.linus-sheet .border-zinc-200,
+.linus-sheet .border-gray-200,
+.linus-sheet .border-neutral-200 {
+  border-color: #d4d0e6 !important;
+}
+
+
+.qiqi-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.qiqi-roll > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.qiqi-roll > span:last-child {
+  position: absolute;
+  inset: 0;
+  transform: translateY(115%);
+}
+
+.group:hover .qiqi-roll > span:first-child,
+button:hover > .qiqi-roll > span:first-child,
+a:hover > .qiqi-roll > span:first-child {
+  transform: translateY(-115%);
+}
+
+.group:hover .qiqi-roll > span:last-child,
+button:hover > .qiqi-roll > span:last-child,
+a:hover > .qiqi-roll > span:last-child {
+  transform: translateY(0%);
+}
+
+
+.qiqi-nav-item {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qiqi-nav-item::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  top: calc(100% + 2px);
+  height: calc(100% - 6px);
+  border-radius: 2px;
+  background: #ffffff;
+  z-index: -1;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qiqi-nav-item:hover::before,
+.qiqi-nav-item[data-active="true"]::before {
+  transform: translateY(calc(-100% - 5px));
+}
+
+.qiqi-nav-item:hover,
+.qiqi-nav-item[data-active="true"] {
+  color: #0c0c0c;
+}
+
+
+@keyframes hero-line-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-line-rise {
+  animation: hero-line-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-card-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-card-enter {
+  animation: hero-card-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes bar-grow {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: bar-grow 5.5s linear forwards;
+}
+
+@keyframes velora-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-velora-marquee {
+  display: flex;
+  width: max-content;
+  animation: velora-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-velora-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velora-wave-a,
+  .velora-wave-b,
+  .hero-line-rise,
+  .hero-card-enter,
+  .animate-velora-marquee,
+  .animate-bar-grow {
+    animation: none;
+  }
+}

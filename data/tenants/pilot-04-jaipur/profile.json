@@ -1,0 +1,27 @@
+{
+  "tenant_id": "pilot-04-jaipur",
+  "name": "Pilot Studio 04 \u00b7 Neighborhood Unisex",
+  "city": "Jaipur",
+  "locality": "Vaishali Nagar (NDA-Redacted)",
+  "city_tier": "Tier-2",
+  "format": "Neighborhood Unisex",
+  "chairs": 3,
+  "weekly_off": "Tuesday",
+  "gst_registered": false,
+  "monthly_fixed_cost_inr": 134000,
+  "pilot_start": "2026-10-01",
+  "pilot_end": "2026-11-29",
+  "pilot_status": "active_evaluating",
+  "converted_plan": "starter",
+  "pilot_weeks_active": 9,
+  "wao_sessions_per_week": 2.9,
+  "sus_score": 69.5,
+  "onboarding_minutes": 34,
+  "previous_tool": "Vyapar + Excel",
+  "owner_feedback": [
+    "Retention queue is genuinely useful, though staff needed two weeks to follow WhatsApp reminders consistently.",
+    "Starter pricing at Rs 999 feels workable, but Rs 2,199 is steep for a 3-chair Jaipur outlet.",
+    "Prefer simpler Hindi labels in the campaign templates."
+  ],
+  "nda_redacted": true
+}
