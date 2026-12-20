@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.env
+.env.*
+backend/data/waitlist.csv
+backend/*.egg-info
+frontend/node_modules
+frontend/dist
+reports
