@@ -7,7 +7,7 @@
 Multi-tenant commercial intelligence, post-GST unit economics, and Panchang demand forecasting platform for independent Indian salons (3–6 chairs).
 
 - **Live Platform:** [https://velora.eakasharma.me](https://velora.eakasharma.me)
-- **Venture Dossier (Quarto Source & Rendered HTML):** [`reports/velora_venture_dossier.qmd`](reports/velora_venture_dossier.qmd) · [`reports/velora_venture_dossier.html`](reports/velora_venture_dossier.html)
+- **Venture Dossier:** [Read Live Web Dossier](https://velora.eakasharma.me/dossier.html) · [Download PDF (v1.0.0)](https://github.com/eakasharma/velora/releases/latest) · [Quarto Source](reports/velora_venture_dossier.qmd)
 - **Verified Economic Audit Snapshot:** [`reports/verified_metrics.json`](reports/verified_metrics.json)
 
 ---
