@@ -413,7 +413,8 @@ export function HeroLanding({
                       Seasonally Adj. Lift
                     </div>
                     <div className="num text-[34px] sm:text-[40px] leading-none text-white mt-1.5">
-                      +{activeStudio.rev_lift_pct}%
+                      {activeStudio.rev_lift_pct >= 0 ? "+" : ""}
+                      {activeStudio.rev_lift_pct}%
                     </div>
                   </div>
                   <div className="border-l border-white/20 pl-3.5">
