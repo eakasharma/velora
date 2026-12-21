@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 
-import pandas as pd
 from app.core.constants import DISCOVERY_DIR, MARKET_DIR, TENANTS_DIR
+from app.core.tenant_store import read_parquet_df
 from app.schemas import (
     OwnerInterviewSchema,
     SaasCompetitorSchema,
@@ -34,10 +34,10 @@ def test_all_five_tenant_workspaces_validate():
         profile = json.loads((tdir / "profile.json").read_text(encoding="utf-8"))
         statuses[slug] = profile["pilot_status"]
 
-        cat = TenantCatalogSchema.validate(pd.read_parquet(tdir / "service_catalog.parquet"))
-        cap = TenantCapacitySchema.validate(pd.read_parquet(tdir / "capacity.parquet"))
-        tx = TenantTransactionsSchema.validate(pd.read_parquet(tdir / "transactions.parquet"))
-        cmp_df = TenantCompetitorSchema.validate(pd.read_parquet(tdir / "competitors.parquet"))
+        cat = TenantCatalogSchema.validate(read_parquet_df(tdir / "service_catalog.parquet"))
+        cap = TenantCapacitySchema.validate(read_parquet_df(tdir / "capacity.parquet"))
+        tx = TenantTransactionsSchema.validate(read_parquet_df(tdir / "transactions.parquet"))
+        cmp_df = TenantCompetitorSchema.validate(read_parquet_df(tdir / "competitors.parquet"))
 
         assert len(cat) == 9
         assert set(tx["service_id"]).issubset(set(cat["service_id"]))
@@ -51,10 +51,10 @@ def test_all_five_tenant_workspaces_validate():
 
 def test_discovery_and_market_datasets_validate():
     interviews = OwnerInterviewSchema.validate(
-        pd.read_parquet(DISCOVERY_DIR / "owner_interviews.parquet")
+        read_parquet_df(DISCOVERY_DIR / "owner_interviews.parquet")
     )
     competitors = SaasCompetitorSchema.validate(
-        pd.read_parquet(MARKET_DIR / "saas_competitors.parquet")
+        read_parquet_df(MARKET_DIR / "saas_competitors.parquet")
     )
 
     assert len(interviews) == 28

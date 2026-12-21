@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from app.core.constants import DISCOVERY_DIR, MARKET_DIR, VELORA_PLANS
-from app.core.tenant_store import list_tenants, load_tenant
+from app.core.tenant_store import list_tenants, load_tenant, read_parquet_df
 from app.engines.analytics import build_overview_dashboard
 from app.schemas import OwnerInterviewSchema, SaasCompetitorSchema
 
@@ -130,7 +130,7 @@ def _compute_saas_van_westendorp(df: pd.DataFrame) -> dict:
 
 
 def build_discovery_report() -> dict:
-    df = OwnerInterviewSchema.validate(pd.read_parquet(DISCOVERY_DIR / "owner_interviews.parquet"))
+    df = OwnerInterviewSchema.validate(read_parquet_df(DISCOVERY_DIR / "owner_interviews.parquet"))
 
     pain_cols = {
         "pain_retention": "Client Retention & Repeat Drop-Off",
@@ -191,7 +191,7 @@ def build_discovery_report() -> dict:
 
 
 def build_saas_competitors_report() -> dict:
-    df = SaasCompetitorSchema.validate(pd.read_parquet(MARKET_DIR / "saas_competitors.parquet"))
+    df = SaasCompetitorSchema.validate(read_parquet_df(MARKET_DIR / "saas_competitors.parquet"))
     velora_row = {
         "platform_name": "Velora (This Venture)",
         "segment_focus": "3-6 chair independent urban studios",

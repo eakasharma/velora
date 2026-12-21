@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
+import duckdb
 import pandas as pd
 
 from app.core.constants import TENANTS_DIR
@@ -29,6 +31,11 @@ class TenantBundle:
 
 
 _MEMORY_TENANTS: dict[str, TenantBundle] = {}
+
+
+def read_parquet_df(path: Path) -> pd.DataFrame:
+    with duckdb.connect() as con:
+        return con.read_parquet(str(path)).df()
 
 
 def _validate_slug(tenant_id: str) -> str:
@@ -69,10 +76,10 @@ def load_tenant(tenant_id: str) -> TenantBundle:
         raise FileNotFoundError(f"Tenant not found: {slug}")
 
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
-    catalog = TenantCatalogSchema.validate(pd.read_parquet(tdir / "service_catalog.parquet"))
-    capacity = TenantCapacitySchema.validate(pd.read_parquet(tdir / "capacity.parquet"))
-    transactions = TenantTransactionsSchema.validate(pd.read_parquet(tdir / "transactions.parquet"))
-    competitors = TenantCompetitorSchema.validate(pd.read_parquet(tdir / "competitors.parquet"))
+    catalog = TenantCatalogSchema.validate(read_parquet_df(tdir / "service_catalog.parquet"))
+    capacity = TenantCapacitySchema.validate(read_parquet_df(tdir / "capacity.parquet"))
+    transactions = TenantTransactionsSchema.validate(read_parquet_df(tdir / "transactions.parquet"))
+    competitors = TenantCompetitorSchema.validate(read_parquet_df(tdir / "competitors.parquet"))
     return TenantBundle(
         profile=profile,
         catalog=catalog,
