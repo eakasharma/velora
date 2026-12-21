@@ -293,14 +293,3 @@ a:hover > .qiqi-roll > span:last-child {
 .animate-velora-marquee:hover {
   animation-play-state: paused;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .velora-wave-a,
-  .velora-wave-b,
-  .hero-line-rise,
-  .hero-card-enter,
-  .animate-velora-marquee,
-  .animate-bar-grow {
-    animation: none;
-  }
-}

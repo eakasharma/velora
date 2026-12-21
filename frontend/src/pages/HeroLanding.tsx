@@ -129,13 +129,12 @@ export function HeroLanding({
 
   // Smooth rAF-lerped scroll motion for watermark parallax + manifesto word illumination
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rafId = 0;
     let running = false;
     let targetY = 0;
     let currentY = 0;
-    let targetReveal = prefersReduced ? 1 : 0;
-    let currentReveal = targetReveal;
+    let targetReveal = 0;
+    let currentReveal = 0;
 
     function measure() {
       targetY = Math.min(window.scrollY, 900);
@@ -144,24 +143,20 @@ export function HeroLanding({
         const vh = window.innerHeight || 850;
         const start = vh * 0.9;
         const end = vh * 0.24;
-        targetReveal = prefersReduced
-          ? 1
-          : Math.min(Math.max((start - rect.top) / Math.max(start - end, 1), 0), 1);
+        targetReveal = Math.min(Math.max((start - rect.top) / Math.max(start - end, 1), 0), 1);
       }
     }
 
     function paint() {
-      if (!prefersReduced) {
-        if (watermarkRef.current) {
-          const shift = -(currentY * 0.14);
-          watermarkRef.current.style.transform = `translate3d(0, ${shift}px, 0)`;
-        }
-        if (stageCardRef.current && window.innerWidth >= 1024) {
-          const lift = -(currentY * 0.045);
-          stageCardRef.current.style.transform = `translate3d(0, ${lift}px, 0)`;
-        } else if (stageCardRef.current) {
-          stageCardRef.current.style.transform = "";
-        }
+      if (watermarkRef.current) {
+        const shift = -(currentY * 0.14);
+        watermarkRef.current.style.transform = `translate3d(0, ${shift}px, 0)`;
+      }
+      if (stageCardRef.current && window.innerWidth >= 1024) {
+        const lift = -(currentY * 0.045);
+        stageCardRef.current.style.transform = `translate3d(0, ${lift}px, 0)`;
+      } else if (stageCardRef.current) {
+        stageCardRef.current.style.transform = "";
       }
 
       const total = STATEMENT_WORDS.length;
