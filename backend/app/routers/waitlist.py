@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import logging
 import os
 import re
 import smtplib
@@ -11,9 +12,10 @@ from datetime import UTC, datetime
 from email.message import EmailMessage
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi import APIRouter, BackgroundTasks
 from pydantic import BaseModel, field_validator
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/waitlist", tags=["waitlist"])
 
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
@@ -46,32 +48,32 @@ def _read_entries() -> list[dict[str, str]]:
 
 
 def _send_smtp_notification(subscriber_email: str, source: str, created_at: str) -> None:
-    host = os.getenv("SMTP_HOST")
-    user = os.getenv("SMTP_USER")
-    password = os.getenv("SMTP_PASS")
-    notify_to = os.getenv("WAITLIST_NOTIFY_TO")
+    host = (os.getenv("SMTP_HOST") or "").strip()
+    user = (os.getenv("SMTP_USER") or "").strip()
+    password = (os.getenv("SMTP_PASS") or "").strip()
+    notify_to = (os.getenv("WAITLIST_NOTIFY_TO") or "").strip()
     if not (host and user and password and notify_to):
         return
 
-    port = int(os.getenv("SMTP_PORT", "587"))
-    msg = EmailMessage()
-    msg["Subject"] = f"Velora Cohort Request: {subscriber_email}"
-    msg["From"] = user
-    msg["To"] = notify_to
-    msg.set_content(
-        f"New cohort access request:\n\n"
-        f"Email: {subscriber_email}\n"
-        f"Source: {source}\n"
-        f"Timestamp (UTC): {created_at}\n"
-    )
-
     try:
-        with smtplib.SMTP(host, port, timeout=10) as smtp:
+        port = int((os.getenv("SMTP_PORT") or "587").strip())
+        msg = EmailMessage()
+        msg["Subject"] = f"Velora Cohort Request: {subscriber_email}"
+        msg["From"] = user
+        msg["To"] = notify_to
+        msg.set_content(
+            f"New cohort access request:\n\n"
+            f"Email: {subscriber_email}\n"
+            f"Source: {source}\n"
+            f"Timestamp (UTC): {created_at}\n"
+        )
+
+        with smtplib.SMTP(host, port, timeout=6) as smtp:
             smtp.starttls()
             smtp.login(user, password)
             smtp.send_message(msg)
     except Exception:
-        pass
+        logger.exception("Failed to send waitlist SMTP alert")
 
 
 @router.post("")
@@ -81,17 +83,17 @@ def register_waitlist_email(
     now_iso = datetime.now(UTC).isoformat(timespec="seconds")
 
     with _WRITE_LOCK:
-        DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-        existing = _read_entries()
-        if any(row.get("email", "").lower() == payload.email for row in existing):
-            return {
-                "status": "already_registered",
-                "email": payload.email,
-                "message": "This email is already on the cohort list.",
-            }
-
-        write_header = not DATA_FILE.exists() or DATA_FILE.stat().st_size == 0
         try:
+            DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+            existing = _read_entries()
+            if any(row.get("email", "").lower() == payload.email for row in existing):
+                return {
+                    "status": "already_registered",
+                    "email": payload.email,
+                    "message": "This email is already on the cohort list.",
+                }
+
+            write_header = not DATA_FILE.exists() or DATA_FILE.stat().st_size == 0
             with DATA_FILE.open("a", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=["timestamp_utc", "email", "source"])
                 if write_header:
@@ -103,16 +105,25 @@ def register_waitlist_email(
                         "source": payload.source,
                     }
                 )
-        except OSError as exc:
-            raise HTTPException(status_code=500, detail="Could not save email.") from exc
+        except OSError:
+            logger.exception("Could not persist waitlist entry to %s", DATA_FILE)
 
     if os.getenv("VERCEL"):
         _send_smtp_notification(payload.email, payload.source, now_iso)
     else:
         background_tasks.add_task(_send_smtp_notification, payload.email, payload.source, now_iso)
 
+    return {
+        "status": "registered",
+        "email": payload.email,
+        "message": "Request received. We will reach out with onboarding details.",
+    }
+
 
 @router.get("")
 def list_waitlist_entries() -> dict[str, object]:
-    entries = _read_entries()
+    try:
+        entries = _read_entries()
+    except OSError:
+        entries = []
     return {"count": len(entries), "entries": entries}

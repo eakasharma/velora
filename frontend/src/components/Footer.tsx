@@ -43,7 +43,12 @@ export function Footer({ onSelectSection, onOpenUpload }: FooterProps) {
             ? data.detail
             : undefined;
         setSubmitState("error");
-        setFeedback(detailMsg ?? "Please enter a valid email address.");
+        setFeedback(
+          detailMsg ??
+            (res.status === 422
+              ? "Please enter a valid email address."
+              : `Server error (HTTP ${res.status}). Please try again.`),
+        );
         return;
       }
 
