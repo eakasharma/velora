@@ -1,0 +1,122 @@
+{
+  "gst_assumptions": {
+    "input_gst_rent": 0.18,
+    "input_gst_consumables": 0.18
+  },
+  "tenants": [
+    {
+      "tenant_id": "pilot-01-gurugram",
+      "city": "Gurugram",
+      "chairs": 5,
+      "baseline_rev_per_day_inr": 23383.46,
+      "pilot_rev_per_day_inr": 34396.59,
+      "causal_rev_lift_pct": 5.6,
+      "causal_cm_lift_pct": 5.0,
+      "offpeak_util_delta_pp": 14.0,
+      "first_rebook_cancel_delta_pp": -37.6,
+      "baseline_cm_pct": 64.0,
+      "pilot_cm_pct": 63.9,
+      "monthly_fixed_cost_inr": 338814.0,
+      "monthly_baseline_ebitda_inr": 51717.0,
+      "monthly_pilot_ebitda_inr": 78963.0,
+      "monthly_ebitda_delta_inr": 27246.0,
+      "annualized_pilot_revenue_inr": 7894173.0
+    },
+    {
+      "tenant_id": "pilot-02-pune",
+      "city": "Pune",
+      "chairs": 4,
+      "baseline_rev_per_day_inr": 16087.45,
+      "pilot_rev_per_day_inr": 23869.62,
+      "causal_rev_lift_pct": -4.1,
+      "causal_cm_lift_pct": -2.5,
+      "offpeak_util_delta_pp": 13.6,
+      "first_rebook_cancel_delta_pp": -31.5,
+      "baseline_cm_pct": 61.2,
+      "pilot_cm_pct": 61.9,
+      "monthly_fixed_cost_inr": 255993.0,
+      "monthly_baseline_ebitda_inr": 725.0,
+      "monthly_pilot_ebitda_inr": -9088.0,
+      "monthly_ebitda_delta_inr": -9813.0,
+      "annualized_pilot_revenue_inr": 4717536.0
+    },
+    {
+      "tenant_id": "pilot-03-bengaluru",
+      "city": "Bengaluru",
+      "chairs": 4,
+      "baseline_rev_per_day_inr": 27734.77,
+      "pilot_rev_per_day_inr": 40819.17,
+      "causal_rev_lift_pct": 36.1,
+      "causal_cm_lift_pct": 35.7,
+      "offpeak_util_delta_pp": 20.0,
+      "first_rebook_cancel_delta_pp": -31.1,
+      "baseline_cm_pct": 64.9,
+      "pilot_cm_pct": 64.9,
+      "monthly_fixed_cost_inr": 306546.0,
+      "monthly_baseline_ebitda_inr": 163118.0,
+      "monthly_pilot_ebitda_inr": 344990.0,
+      "monthly_ebitda_delta_inr": 181872.0,
+      "annualized_pilot_revenue_inr": 12070845.0
+    },
+    {
+      "tenant_id": "pilot-04-jaipur",
+      "city": "Jaipur",
+      "chairs": 3,
+      "baseline_rev_per_day_inr": 10483.39,
+      "pilot_rev_per_day_inr": 14235.1,
+      "causal_rev_lift_pct": 13.0,
+      "causal_cm_lift_pct": 12.0,
+      "offpeak_util_delta_pp": 13.7,
+      "first_rebook_cancel_delta_pp": -21.3,
+      "baseline_cm_pct": 56.4,
+      "pilot_cm_pct": 56.8,
+      "monthly_fixed_cost_inr": 134000.0,
+      "monthly_baseline_ebitda_inr": 20214.0,
+      "monthly_pilot_ebitda_inr": 42793.0,
+      "monthly_ebitda_delta_inr": 22579.0,
+      "annualized_pilot_revenue_inr": 3794186.0
+    },
+    {
+      "tenant_id": "pilot-05-lucknow",
+      "city": "Lucknow",
+      "chairs": 2,
+      "baseline_rev_per_day_inr": 5309.24,
+      "pilot_rev_per_day_inr": 6218.93,
+      "causal_rev_lift_pct": 23.9,
+      "causal_cm_lift_pct": 22.9,
+      "offpeak_util_delta_pp": 15.8,
+      "first_rebook_cancel_delta_pp": 3.6,
+      "baseline_cm_pct": 50.5,
+      "pilot_cm_pct": 50.1,
+      "monthly_fixed_cost_inr": 76000.0,
+      "monthly_baseline_ebitda_inr": -6085.0,
+      "monthly_pilot_ebitda_inr": 9084.0,
+      "monthly_ebitda_delta_inr": 15169.0,
+      "annualized_pilot_revenue_inr": 2037004.0
+    }
+  ],
+  "venture": {
+    "pilot_summary": {
+      "total_pilot_salons": 5,
+      "converted_paid_count": 3,
+      "evaluating_count": 1,
+      "churned_count": 1,
+      "pilot_to_paid_conversion_pct": 60.0,
+      "mean_sus_score": 73.7,
+      "mean_wao_sessions_per_week": 3.7,
+      "initial_committed_mrr_inr": 8397,
+      "icp_finding": "Strong PMF in 3-6 chair GST-registered urban studios already using digital billing (SUS 79-84, +18-24% off-peak uplift). 2-chair paper-register parlours churn due to daily manual digitization overhead and <Rs 800/mo budget ceiling."
+    },
+    "discovery_summary": {
+      "total_interviews": 28,
+      "cities_covered": 8,
+      "gst_registered_share_pct": 71.4,
+      "open_to_pilot_pct": 78.6,
+      "icp_3_to_7_chairs_count": 25
+    },
+    "van_westendorp_acceptable_range_inr": [
+      1250,
+      2350
+    ]
+  }
+}

@@ -59,3 +59,13 @@ jobs:
 
       - name: Production Vite build
         run: npm run build
+
+      - name: Lint and format check (Ruff)
+        run: |
+          ruff check backend scripts
+          ruff format --check backend scripts
+
+      - name: Run API, data integrity, and economic verification tests
+        run: |
+          pytest -v
+          python scripts/verify_economics.py
