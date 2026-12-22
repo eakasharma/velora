@@ -591,7 +591,7 @@ export function HeroLanding({
               {
                 num: "03",
                 title: "Panchang Demand Model",
-                copy: "Forecasts 14-day chair load around weekly closures, Karwa Chauth, Diwali, and wedding muhurat windows.",
+                copy: "Forecasts 14-day chair load around weekly closures, Diwali, and wedding muhurat windows.",
                 stat: "MASE Verified",
                 action: () => onNavigate("pilots"),
                 cta: "Inspect Pilots",

@@ -74,7 +74,7 @@ export function Footer({ onSelectSection, onOpenUpload }: FooterProps) {
     { label: "Pricing & Plans", action: () => onSelectSection("business-model") },
     { label: "Market Benchmark", action: () => onSelectSection("discovery") },
     { label: "Pilot Outcomes", action: () => onSelectSection("pilots") },
-    { label: "hello@velora.in", action: () => (window.location.href = "mailto:hello@velora.in") },
+    { label: "Contact Support", action: () => (window.location.href = "mailto:helpdesk.velora@gmail.com") },
   ];
 
   return (
